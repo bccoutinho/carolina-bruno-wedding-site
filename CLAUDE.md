@@ -109,3 +109,8 @@ setup on Bruno's computer: Node, the Apps Script API switched on at
 script.google.com/home/usersettings, `npx @google/clasp login`, and a `.clasp.json` with
 the Script ID (Project Settings → IDs) and `"rootDir": "apps-script"`. Steps 3–4 still
 need the browser.
+
+## Reply-by date per round
+`index.html` holds the default date (`.reply-date`, two places). Links ending in `&r=2`
+(second round) show the date in `REPLY_BY` at the bottom of `assets/app.js` instead. The
+sheet's Link column has no `&r=2`; the invitation PDFs do.

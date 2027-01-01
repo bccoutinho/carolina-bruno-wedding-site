@@ -454,6 +454,13 @@ function wire() {
   $("#addGuest").addEventListener("click", () => $("#attendeeList").appendChild(attendeeRow({ isExtra: true })));
 }
 
+// Reply-by date: index.html holds the default; links of a later round end in &r=<round>.
+const REPLY_BY = { "2": "10 February 2027" };
+(() => {
+  const date = REPLY_BY[new URLSearchParams(location.search).get("r")];
+  if (date) $$(".reply-date").forEach((el) => { el.textContent = date.replace(/ /g, "\u00a0"); });
+})();
+
 personalize();
 wire();
 (async () => { state.open = await checkOpen(); if (!state.open) applyClosed(); })();
