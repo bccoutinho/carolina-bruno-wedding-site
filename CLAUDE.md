@@ -115,4 +115,3 @@ need the browser.
 `?i=<code>&reply-by=10-February-2027` (day-Month-year, English month name). The sheet does
 this by itself: fill in **Reply by** on the Invitations tab and the `Link` column includes
 it; blank = the standard date. Always copy the whole Link, also into PDFs/QR codes.
-(`&r=2` is an early form of the same thing, kept working for 10 February 2027.)

@@ -457,8 +457,7 @@ function wire() {
 // Reply-by date: a link may carry its own, e.g. &reply-by=10-February-2027 (the sheet's
 // "Reply by" column puts it there); otherwise index.html's standard date stays.
 (() => {
-  const q = new URLSearchParams(location.search);
-  const by = q.get("r") === "2" ? "10-February-2027" : q.get("reply-by") || "";   // &r=2: first version of this
+  const by = new URLSearchParams(location.search).get("reply-by") || "";
   const months = "January|February|March|April|May|June|July|August|September|October|November|December";
   if (!new RegExp(`^\\d{1,2}-(${months})-20\\d\\d$`).test(by)) return;
   $$(".reply-date").forEach((el) => { el.textContent = by.replace(/-/g, "\u00a0"); });
