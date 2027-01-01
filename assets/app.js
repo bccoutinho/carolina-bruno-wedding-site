@@ -454,11 +454,14 @@ function wire() {
   $("#addGuest").addEventListener("click", () => $("#attendeeList").appendChild(attendeeRow({ isExtra: true })));
 }
 
-// Reply-by date: index.html holds the default; links of a later round end in &r=<round>.
-const REPLY_BY = { "2": "10 February 2027" };
+// Reply-by date: a link may carry its own, e.g. &reply-by=10-February-2027 (the sheet's
+// "Reply by" column puts it there); otherwise index.html's standard date stays.
 (() => {
-  const date = REPLY_BY[new URLSearchParams(location.search).get("r")];
-  if (date) $$(".reply-date").forEach((el) => { el.textContent = date.replace(/ /g, "\u00a0"); });
+  const q = new URLSearchParams(location.search);
+  const by = q.get("r") === "2" ? "10-February-2027" : q.get("reply-by") || "";   // &r=2: first version of this
+  const months = "January|February|March|April|May|June|July|August|September|October|November|December";
+  if (!new RegExp(`^\\d{1,2}-(${months})-20\\d\\d$`).test(by)) return;
+  $$(".reply-date").forEach((el) => { el.textContent = by.replace(/-/g, "\u00a0"); });
 })();
 
 personalize();

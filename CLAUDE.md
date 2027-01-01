@@ -33,7 +33,7 @@ is the only access control).
   never change once sent), `Invitation` (internal name), `Greeting` (guests see "Dear
   <Greeting>,"), `Side`, `Circle`, `Tier`, `Status` (Invite / Maybe later / Not inviting —
   **only "Invite" links work**), `Type` (single → plus-one button; family → "did we miss
-  someone?"), `Sent`, formulas `Seats, Replied, Attending, Coming, Link`, `Notes`.
+  someone?"), `Sent`, `Reply by` (deadline, goes into the Link), formulas `Seats, Replied, Attending, Coming, Link`, `Notes`.
 - **Guests** — one row per person. Ours: `Invitation` (dropdown), `Name` (blank = not
   known yet, highlighted), `Kid`, `Age` (kids only: age on 19 June 2027 — feeds the
   Summary's catering 6–11 and extra-bed 10+ counts; guests never see it), `Likelihood`,
@@ -110,7 +110,9 @@ script.google.com/home/usersettings, `npx @google/clasp login`, and a `.clasp.js
 the Script ID (Project Settings → IDs) and `"rootDir": "apps-script"`. Steps 3–4 still
 need the browser.
 
-## Reply-by date per round
-`index.html` holds the default date (`.reply-date`, two places). Links ending in `&r=2`
-(second round) show the date in `REPLY_BY` at the bottom of `assets/app.js` instead. The
-sheet's Link column has no `&r=2`; the invitation PDFs do.
+## Reply-by date per invitation
+`index.html` holds the standard date (`.reply-date`, two places). A link can carry its own:
+`?i=<code>&reply-by=10-February-2027` (day-Month-year, English month name). The sheet does
+this by itself: fill in **Reply by** on the Invitations tab and the `Link` column includes
+it; blank = the standard date. Always copy the whole Link, also into PDFs/QR codes.
+(`&r=2` is an early form of the same thing, kept working for 10 February 2027.)
